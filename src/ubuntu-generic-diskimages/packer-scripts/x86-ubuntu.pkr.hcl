@@ -82,10 +82,24 @@ build {
     source      = "/home/maria/Documentos/FAMAF/tesis/dfence_resources/dfence_bin"
     destination = "/home/gem5/"
   }
+   provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/tesis/dfence_resources/lfence_bin"
+    destination = "/home/gem5/"
+  }
   provisioner "file" {
     source      = "/home/maria/Documentos/FAMAF/tesis/dfence_resources/test_sim.sh"
     destination = "/home/gem5/"
   }
+  provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/tesis/dfence_resources/dfence"
+    destination = "/home/gem5/"
+  }
+  provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/tesis/dfence_resources/lfence"
+    destination = "/home/gem5/"
+  }
+
+
 
   provisioner "shell" {
     execute_command = "echo '${var.ssh_password}' | {{ .Vars }} sudo -E -S bash '{{ .Path }}'"
