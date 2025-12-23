@@ -62,7 +62,7 @@ source "qemu" "initialize" {
   format           = "raw"
   headless         = "true"
   iso_checksum     = "sha256:58dfdabfd2510657776ad946c8c4e9cceacbd0806414690598a4f4808c2349b6"
-  iso_urls         = ["./x86-ubuntu-24.04-20250515"]
+  iso_urls         = ["/home/maria/Documentos/FAMAF/Tesis/gem5-res-tesis/src/ubuntu-generic-diskimages/x86-ubuntu-24.04-20250515/x86-ubuntu-20250515"]
   memory           = "8192"
   output_directory = local.iso_data[var.ubuntu_version].output_dir
   qemu_binary      = "/usr/bin/qemu-system-x86_64"
@@ -79,27 +79,167 @@ build {
   sources = ["source.qemu.initialize"]
 
   provisioner "file" {
-    source      = "/home/maria/Documentos/FAMAF/tesis/dfence_resources/dfence_bin"
-    destination = "/home/gem5/"
-  }
-   provisioner "file" {
-    source      = "/home/maria/Documentos/FAMAF/tesis/dfence_resources/lfence_bin"
+    source      = "/home/maria/Documentos/FAMAF/Tesis/llvm-tesis/spectrev1"
     destination = "/home/gem5/"
   }
   provisioner "file" {
-    source      = "/home/maria/Documentos/FAMAF/tesis/dfence_resources/test_sim.sh"
-    destination = "/home/gem5/"
-  }
-  provisioner "file" {
-    source      = "/home/maria/Documentos/FAMAF/tesis/dfence_resources/dfence"
-    destination = "/home/gem5/"
-  }
-  provisioner "file" {
-    source      = "/home/maria/Documentos/FAMAF/tesis/dfence_resources/lfence"
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/security/bin/spectrev1_ext"
     destination = "/home/gem5/"
   }
 
 
+  provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/security/bin/spectrev1_lfence"
+    destination = "/home/gem5/"
+  }
+  provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/security/bin/spectrev1_lfence_ext"
+    destination = "/home/gem5/"
+  }
+
+
+  provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/security/bin/spectrev1_dfence"
+    destination = "/home/gem5/"
+  }
+  provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/security/bin/spectrev1_dfence_ext"
+    destination = "/home/gem5/"
+  }
+
+
+  provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/security/bin/spectrev4"
+    destination = "/home/gem5/"
+  }
+  provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/security/bin/spectrev4_ext"
+    destination = "/home/gem5/"
+  }
+
+
+  provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/security/bin/spectrev4_lfence"
+    destination = "/home/gem5/"
+  }
+  provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/security/bin/spectrev4_lfence_ext"
+    destination = "/home/gem5/"
+  }
+
+
+  provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/security/bin/spectrev4_dfence"
+    destination = "/home/gem5/"
+  }
+  provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/security/bin/spectrev4_dfence_ext"
+    destination = "/home/gem5/"
+  }
+
+
+  provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/security/bin/spectrev1_wp"
+    destination = "/home/gem5/"
+  }
+  provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/security/bin/spectrev1_wp_ext"
+    destination = "/home/gem5/"
+  }
+
+  
+  provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/security/bin/spectrev1_lfence_wp"
+    destination = "/home/gem5/"
+  }
+  provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/security/bin/spectrev1_lfence_wp_ext"
+    destination = "/home/gem5/"
+  }
+
+
+
+  provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/security/bin/spectrev1_dfence_wp"
+    destination = "/home/gem5/"
+  }
+  provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/security/bin/spectrev1_dfence_wp_ext"
+    destination = "/home/gem5/"
+  }
+
+
+  provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/security/bin/spectrev4_wp"
+    destination = "/home/gem5/"
+  }
+  provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/security/bin/spectrev4_wp_ext"
+    destination = "/home/gem5/"
+  }
+
+  
+  provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/security/bin/spectrev4_lfence_wp"
+    destination = "/home/gem5/"
+  }
+  provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/security/bin/spectrev4_lfence_wp_ext"
+    destination = "/home/gem5/"
+  }
+
+
+  provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/security/bin/spectrev4_dfence_wp"
+    destination = "/home/gem5/"
+  }
+  provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/security/bin/spectrev4_dfence_wp_ext"
+    destination = "/home/gem5/"
+  }
+
+  
+  provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/df_tests"
+    destination = "/home/gem5/"
+  }
+
+  provisioner "file" {  
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/tests/bin/df_add"
+    destination = "/home/gem5/"
+  }
+    provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/tests/bin/df_st"
+    destination = "/home/gem5/"
+  }
+    provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/tests/bin/df_st2"
+    destination = "/home/gem5/"
+  }
+    provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/tests/bin/df_st3"
+    destination = "/home/gem5/"
+  }
+    provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/tests/bin/df_ld"
+    destination = "/home/gem5/"
+  }
+  provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/tests/bin/df_ld2"
+    destination = "/home/gem5/"
+  }
+  provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/tests/bin/df_test"
+    destination = "/home/gem5/"
+  }
+  provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/tests/bin/df_test2"
+    destination = "/home/gem5/"
+  }
+    provisioner "file" {
+    source      = "/home/maria/Documentos/FAMAF/Tesis/tesis/dfence_resources/tests/bin/df_ssb"
+    destination = "/home/gem5/"
+  }
 
   provisioner "shell" {
     execute_command = "echo '${var.ssh_password}' | {{ .Vars }} sudo -E -S bash '{{ .Path }}'"
